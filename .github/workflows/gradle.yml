@@ -16,20 +16,6 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
       - name: Start SUT
-        run: |
-          java -jar ./artifacts/app-card-delivery.jar > server.log 2>&1 &
-          echo "Waiting for server to start..."
-          sleep 5
-          echo "Checking server status..."
-          for i in {1..30}; do
-            if curl -s http://localhost:9999 > /dev/null; then
-              echo "Server is up!"
-              break
-            fi
-            echo "Attempt $i: Server not ready yet, waiting..."
-            sleep 2
-          done
-          echo "Final check..."
-          curl -v http://localhost:9999 || (echo "Server failed to start. Logs:"; cat server.log; exit 1)
+        run: java -jar ./artifacts/app-card-delivery.jar &
       - name: Build with Gradle
         run: ./gradlew test --info -Dselenide.headless=true
